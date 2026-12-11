@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://midsumm3r.eu.org/sitemap.xml

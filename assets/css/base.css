@@ -1,0 +1,95 @@
+/* Midsumm3r 个人网站的基础样式，按 PixelGrade 的 “Light Check” 规范：
+   #FCFCFC 浅底、#060705 字，辅助只用 #474747 / #262726 / #D9D9D9；没有强调色、渐变、模糊和发光。
+   页面上的彩色只来自照片本身。变量和 /pixelgrade/ 产品页的 landing.css 取值一致。 */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("/assets/fonts/inter-regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("/assets/fonts/inter-medium.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("/assets/fonts/inter-semibold.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("/assets/fonts/inter-bold.woff") format("woff"); }
+
+:root {
+  --ground: #FCFCFC;
+  --ink: #060705;
+  --ink-2: #262726;
+  --muted: #474747;
+  --line: #D9D9D9;
+
+  --quiet: #EEEEEE;          /* = line 45% + ground，安静的表面 */
+  --quiet-press: #DEDEDE;    /* = line 80% + ground，安静表面按下 */
+
+  --r-photo: 4px;            /* 照片只留一点点圆角，不抢画面 */
+  --r-card: 20px;
+  --r-sheet: 24px;
+
+  --font: "Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  font-feature-settings: "calt", "case";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+p, dd { text-wrap: pretty; }
+/* 标题按意群断行：每个意群不在中间断开 */
+.ph { display: inline-block; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 50;
+  padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--ground);
+  font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+.muted { color: var(--muted); }
+.fine { font-size: 13px; line-height: 1.6; color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- 按钮和胶囊 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 24px; border: 0; border-radius: 999px;
+  font-size: 15px; font-weight: 600; letter-spacing: -.005em; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn-ink { background: var(--ink); color: var(--ground); }
+.btn-ink:hover { background: var(--ink-2); }
+.btn-quiet { background: var(--quiet); color: var(--ink); }
+.btn-quiet:hover { background: var(--quiet-press); }
+.btn-sm { height: 38px; padding: 0 18px; font-size: 14px; }
+
+.pill {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 15px; border-radius: 999px;
+  background: var(--quiet); font-size: 14px; font-weight: 500; white-space: nowrap;
+}
+
+/* 文字链接：右边带一个小箭头，悬停时往右挪一点 */
+.go {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.go::after { content: "→"; transition: transform 150ms var(--ease); }
+.go:hover::after { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

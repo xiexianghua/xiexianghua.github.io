@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelGrade：相机拍，手机调</title>
+<meta name="description" content="PixelGrade 是给摄影师用的安卓拍摄工作台：用 USB 线、Wi-Fi 或 FTP 连上相机，在手机上取景、按快门，照片传进来自动套好调色，挑片、精修、导出都在手机上完成。">
+<meta name="theme-color" content="#FCFCFC">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/landing.css?v=f9cb5106">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=8d415b7f">
+<link rel="canonical" href="https://midsumm3r.eu.org/pixelgrade/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PixelGrade：相机拍，手机调">
+<meta property="og:description" content="PixelGrade 是给摄影师用的安卓拍摄工作台：用 USB 线、Wi-Fi 或 FTP 连上相机，在手机上取景、按快门，照片传进来自动套好调色，挑片、精修、导出都在手机上完成。">
+<meta property="og:url" content="https://midsumm3r.eu.org/pixelgrade/">
+<meta property="og:image" content="https://midsumm3r.eu.org/pixelgrade/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="s-bar"><div class="s-wrap s-bar-row"><a class="s-name" href="/">Midsumm3r</a><nav class="s-links" aria-label="网站"><a href="/photos/">摄影</a><a href="/pixelgrade/" aria-current="page">PixelGrade</a><a href="/about/">关于</a></nav></div></header>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="PixelGrade 首页">
+      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>
+      <span>PixelGrade</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#connect">连接</a>
+      <a href="#shoot">拍摄</a>
+      <a href="#library">图库</a>
+      <a href="#grade">调色</a>
+      <a href="#ai">AI</a>
+      <a href="#portrait">人像</a>
+    </nav>
+    <span class="btn btn-soon btn-sm">即将上线</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 首屏 ============ -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <h1 class="hero-title">相机拍，<br>手机调。</h1>
+      <div class="hero-side">
+        <p class="lead">PixelGrade 是给摄影师用的安卓拍摄工作台。用 USB 线或 Wi-Fi 连上相机，在手机上取景、按快门；照片一传进来就套好你的调色，挑片、精修、导出都不用等回到电脑前。</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="#connect">看看怎么连相机</a>
+          <span class="btn btn-soon">Android 版即将上线</span>
+        </div>
+        <p class="fine">适用于 Android 8.0 及以上</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <figure class="demo" id="demo">
+        <div class="demo-stage" id="demoStage">
+          <canvas class="demo-layer demo-after" id="afterA" aria-hidden="true"></canvas>
+          <canvas class="demo-layer demo-after" id="afterB" aria-hidden="true"></canvas>
+          <canvas class="demo-layer demo-before" id="before" aria-hidden="true"></canvas>
+          <span class="tag tag-l">原片</span>
+          <span class="tag tag-r" id="lookTag">暖调</span>
+          <div class="demo-handle" id="demoHandle" role="slider" tabindex="0"
+               aria-label="原片和调色后的分界位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <span class="demo-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+          </div>
+        </div>
+
+        <div class="demo-controls">
+          <div class="looks" id="looks" role="radiogroup" aria-label="调色风格"></div>
+          <div class="strip" id="strip" role="radiogroup" aria-label="换一张照片"></div>
+        </div>
+        <figcaption class="demo-cap">
+          <span>拖动中线对比原片，点风格换一种调色，点缩略图换一张照片。</span>
+          <span class="muted">照片由程序生成，调色为网页里的示意效果。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 流程：真正的先后顺序，所以用编号 ============ -->
+  <section class="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <h2 class="flow-title" id="flowTitle"><span class="ph">从按下快门</span><span class="ph">到交出成片</span></h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3>连上相机</h3>
+          <p>USB 线、局域网或 FTP，三种方式任选一种。</p>
+          <a class="step-link" href="#connect">连接方式</a>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>取景拍摄</h3>
+          <p>手机上看实时画面，调参数、按快门。</p>
+          <a class="step-link" href="#shoot">拍摄</a>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>自动调色</h3>
+          <p>选好拍摄预设，每张照片传进来就已经调好。</p>
+          <a class="step-link" href="#grade">调色</a>
+        </li>
+        <li>
+          <span class="step-n">4</span>
+          <h3>挑片导出</h3>
+          <p>评分、对比、同步调色，一次导出整组。</p>
+          <a class="step-link" href="#library">图库</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 连接 ============ -->
+  <section class="sec" id="connect" aria-labelledby="connectTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="connectTitle"><span class="ph">三种方式，</span><span class="ph">连上手边的相机</span></h2>
+        <p>有线最稳，无线最自由；相机只会 FTP 上传也没关系。</p>
+      </div>
+
+      <div class="connect-grid">
+        <ul class="ways">
+          <li>
+            <span class="way-ic" data-ic="usb"></span>
+            <div>
+              <h3>USB 线直连</h3>
+              <p>用 USB-C 或 OTG 线连接，走 PTP 协议。相机打开 USB 遥控模式，在手机上授权一次就能进入拍摄，实时取景和遥控快门都走这根线。</p>
+            </div>
+          </li>
+          <li>
+            <span class="way-ic" data-ic="wifi"></span>
+            <div>
+              <h3>同一个 Wi-Fi</h3>
+              <p>手机和相机在同一个局域网里，PixelGrade 会自动搜索支持 PTP/IP 的相机；搜不到也可以手动填相机地址。</p>
+            </div>
+          </li>
+          <li>
+            <span class="way-ic" data-ic="server"></span>
+            <div>
+              <h3>FTP 接收</h3>
+              <p>相机只支持 FTP 上传时，把手机开成热点，在相机的 FTP 设置里填上 PixelGrade 给出的地址、端口和账号，拍一张就传一张。切到后台也会继续接收，通知栏里能看到收到了多少张。</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="ftp-card" aria-label="FTP 接收界面示意">
+          <div class="ftp-top">
+            <div>
+              <p class="ftp-name">FTP 接收</p>
+              <p class="ftp-sub">填到相机的 FTP 传输设置里</p>
+            </div>
+            <span class="pill pill-ink"><i class="live-dot"></i>运行中</span>
+          </div>
+          <dl class="ftp-rows">
+            <div><dt>本机 IP</dt><dd>192.168.43.1</dd></div>
+            <div><dt>端口</dt><dd>2121</dd></div>
+            <div><dt>FTP 用户名</dt><dd>camera</dd></div>
+            <div><dt>已接收</dt><dd><span id="ftpCount">128</span> 张</dd></div>
+          </dl>
+          <div class="ftp-foot">
+            <span class="fine">wlan1 热点 / 共享网段</span>
+            <span class="pill pill-line">停止</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 拍摄 ============ -->
+  <section class="sec" id="shoot" aria-labelledby="shootTitle">
+    <div class="wrap split split-phone-right">
+      <div class="split-text">
+        <div class="sec-head sec-head-stack">
+          <h2 id="shootTitle"><span class="ph">取景、对焦、</span><span class="ph">按快门，</span><span class="ph">都在手机上</span></h2>
+          <p>手机屏幕比相机背屏大得多，焦点和构图看得更清楚，客户也能站在旁边一起看。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>实时取景</dt><dd>网格线、画面旋转，专注取景模式只留下画面。</dd></div>
+          <div><dt>拍摄参数</dt><dd>快门、光圈、ISO、曝光补偿、白平衡、对焦模式，在手机上直接改。</dd></div>
+          <div><dt>拍摄预设</dt><dd>照片传进来时自动套用你选好的调色，拍完一张就能给客户看成片。</dd></div>
+          <div><dt>照片回看</dt><dd>刚拍的照片排在取景画面下方，点开放大检查，或者直接进入编辑。</dd></div>
+        </dl>
+      </div>
+
+      <div class="phone" aria-label="拍摄界面示意">
+        <div class="screen">
+          <div class="sb"><span>10:24</span><span class="sb-r"><span data-ic="wifi" data-size="11"></span><span data-ic="battery" data-size="12"></span></span></div>
+          <div class="app-top">
+            <span data-ic="back" data-size="16"></span>
+            <span class="app-top-title">USB 相机</span>
+            <span class="pill pill-quiet pill-xs">已连接</span>
+          </div>
+          <div class="lv">
+            <canvas class="lv-img" data-scene="coast" data-seed="2" aria-hidden="true"></canvas>
+            <span class="lv-tag">LIVE</span>
+            <span class="lv-grid" aria-hidden="true"></span>
+            <span class="lv-af" aria-hidden="true"></span>
+          </div>
+          <div class="params">
+            <div><span>快门</span><b>1/250</b></div>
+            <div><span>光圈</span><b>f/2.8</b></div>
+            <div><span>ISO</span><b>400</b></div>
+            <div><span>曝光</span><b>+0.3</b></div>
+          </div>
+          <div class="shutter-row">
+            <canvas class="last-shot" data-scene="lake" data-seed="5" aria-hidden="true"></canvas>
+            <span class="shutter" aria-hidden="true"><i></i></span>
+            <span class="round-btn" data-ic="sliders" data-size="16"></span>
+          </div>
+          <div class="tabbar">
+            <span><i data-ic="image" data-size="15"></i>图库</span>
+            <span class="on"><i data-ic="camera" data-size="15"></i>拍摄</span>
+            <span><i data-ic="link" data-size="15"></i>连接</span>
+            <span><i data-ic="gear" data-size="15"></i>设置</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 图库 ============ -->
+  <section class="sec" id="library" aria-labelledby="libraryTitle">
+    <div class="wrap split split-phone-left">
+      <div class="phone" aria-label="图库界面示意">
+        <div class="screen">
+          <div class="sb"><span>18:02</span><span class="sb-r"><span data-ic="wifi" data-size="11"></span><span data-ic="battery" data-size="12"></span></span></div>
+          <div class="lib-head">
+            <div>
+              <p class="lib-title">图库</p>
+              <p class="lib-count"><b>128</b> 张照片　<b>36</b> 张已调</p>
+            </div>
+            <div class="lib-acts">
+              <span class="round-btn" data-ic="folder" data-size="14"></span>
+              <span class="round-btn round-ink" data-ic="import" data-size="14"></span>
+            </div>
+          </div>
+          <div class="lib-search"><span data-ic="search" data-size="13"></span>搜索文件名</div>
+          <div class="lib-chips">
+            <span class="pill pill-quiet pill-xs">筛选</span>
+            <span class="pill pill-ink pill-xs">4 星及以上</span>
+            <span class="pill pill-quiet pill-xs">入选</span>
+            <span class="pill pill-quiet pill-xs">色标</span>
+          </div>
+          <div class="lib-day"><b>10月17日</b><span>周六</span><span class="lib-day-n">12 张</span></div>
+          <div class="lib-grid">
+            <div class="tile"><canvas data-scene="dusk" data-seed="0" aria-hidden="true"></canvas><span class="raw">RAW</span><span class="stars">★★★★★</span></div>
+            <div class="tile"><canvas data-scene="forest" data-seed="4" aria-hidden="true"></canvas><span class="raw">RAW</span><span class="stars">★★★★</span></div>
+            <div class="tile"><canvas data-scene="dunes" data-seed="6" aria-hidden="true"></canvas><span class="raw">RAW</span><span class="stars">★★★★</span></div>
+            <div class="tile"><canvas data-scene="neon" data-seed="3" aria-hidden="true"></canvas><span class="raw">JPG</span><span class="stars">★★★★★</span></div>
+          </div>
+          <div class="lib-day"><b>10月3日</b><span>周五</span><span class="lib-day-n">2 张</span></div>
+          <div class="lib-grid">
+            <div class="tile"><canvas data-scene="lake" data-seed="7" aria-hidden="true"></canvas><span class="raw">RAW</span></div>
+            <div class="tile"><canvas data-scene="coast" data-seed="10" aria-hidden="true"></canvas><span class="raw">RAW</span></div>
+          </div>
+          <div class="tabbar">
+            <span class="on"><i data-ic="image" data-size="15"></i>图库</span>
+            <span><i data-ic="camera" data-size="15"></i>拍摄</span>
+            <span><i data-ic="link" data-size="15"></i>连接</span>
+            <span><i data-ic="gear" data-size="15"></i>设置</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-text">
+        <div class="sec-head sec-head-stack">
+          <h2 id="libraryTitle"><span class="ph">几百张里，</span><span class="ph">挑出要的那几张</span></h2>
+          <p>照片按拍摄日期排好。用评分、旗标和色标做记号，筛一下就只剩要交的片。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>做记号</dt><dd>打星、标入选或废片、贴色标，多选以后可以批量标。</dd></div>
+          <div><dt>找照片</dt><dd>按评分、旗标、色标筛选，按拍摄时间、评分或文件名排序，也能搜文件名。</dd></div>
+          <div><dt>比一比</dt><dd>两张相似的照片并排放大对比，留下更好的那张。</dd></div>
+          <div><dt>整理</dt><dd>建相册归类；从相册移除不会删掉原片和编辑记录。</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 调色 ============ -->
+  <section class="sec" id="grade" aria-labelledby="gradeTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="gradeTitle"><span class="ph">从曝光到 HSL，</span><span class="ph">RAW 直接在手机上调</span></h2>
+        <p>RAW 按原始数据解码，用 GPU 实时预览，拖滑块时画面跟着变。调好的参数存成预设，一键同步到同一组照片。</p>
+      </div>
+
+      <div class="grade-grid">
+        <div class="panel" aria-label="调色面板示意">
+          <div class="panel-tabs">
+            <span class="pill pill-ink">亮度</span>
+            <span class="pill pill-quiet">白平衡</span>
+            <span class="pill pill-quiet">基础颜色</span>
+            <span class="pill pill-quiet">曲线</span>
+            <span class="pill pill-quiet">HSL</span>
+          </div>
+          <div class="panel-tools">
+            <span class="tool on"><i data-ic="sun" data-size="18"></i>曝光</span>
+            <span class="tool"><i data-ic="detail" data-size="18"></i>对比度</span>
+            <span class="tool"><i data-ic="bloom" data-size="18"></i>高光</span>
+            <span class="tool"><i data-ic="drop" data-size="18"></i>阴影</span>
+            <span class="tool"><i data-ic="sparkle" data-size="18"></i>白色</span>
+          </div>
+          <div class="panel-value">
+            <span>曝光</span>
+            <b>+0.35 EV</b>
+            <span class="panel-ic" data-ic="reset" data-size="16"></span>
+          </div>
+          <div class="slider" aria-hidden="true"><span class="slider-fill"></span><span class="slider-thumb"></span></div>
+          <div class="panel-foot">
+            <span data-ic="close" data-size="18"></span>
+            <b>亮度</b>
+            <span data-ic="check" data-size="18"></span>
+          </div>
+        </div>
+
+        <div class="grade-side">
+          <div class="mini" aria-label="曲线示意">
+            <p class="mini-title">曲线</p>
+            <svg class="curve" viewBox="0 0 200 140" preserveAspectRatio="none" aria-hidden="true">
+              <path class="curve-grid" d="M50 0V140M100 0V140M150 0V140M0 35H200M0 70H200M0 105H200"/>
+              <path class="curve-base" d="M0 140L200 0"/>
+              <path d="M0 138C40 128 70 98 100 72S160 14 200 4" stroke="#D2453B"/>
+              <path d="M0 140C45 126 72 96 100 70S158 10 200 0" stroke="#3E9B4F"/>
+              <path d="M0 132C42 126 74 100 100 74S162 22 200 10" stroke="#3A6FD8"/>
+              <path class="curve-luma" d="M0 140C50 132 70 100 100 70S150 8 200 0"/>
+            </svg>
+          </div>
+          <div class="mini" aria-label="HSL 示意">
+            <p class="mini-title">HSL</p>
+            <div class="hsl">
+              <span style="--c:#E0483E;--v:.62"></span>
+              <span style="--c:#EF8A2C;--v:.78"></span>
+              <span style="--c:#E9C531;--v:.44"></span>
+              <span style="--c:#4DAA4F;--v:.3"></span>
+              <span style="--c:#36B3B0;--v:.52"></span>
+              <span style="--c:#3D73DB;--v:.7"></span>
+              <span style="--c:#7C55D1;--v:.4"></span>
+              <span style="--c:#D24C9C;--v:.5"></span>
+            </div>
+          </div>
+        </div>
+
+        <dl class="facts facts-cols">
+          <div><dt>亮度与颜色</dt><dd>曝光、对比度、高光、阴影、白色、黑色；色温、色调，可以用吸管点选白平衡。</dd></div>
+          <div><dt>曲线与 HSL</dt><dd>分通道曲线，八个色相分别调色相、饱和度、明度。</dd></div>
+          <div><dt>效果</dt><dd>清晰度、纹理、锐化、降噪、颗粒、暗角。</dd></div>
+          <div><dt>预设</dt><dd>通透、暖调、冷调、黑白等内置风格和胶片模拟；预设和相机配置都能导入导出。</dd></div>
+          <div><dt>构图</dt><dd>裁剪、拉直、旋转。</dd></div>
+          <div><dt>同步与导出</dt><dd>把一张的调色同步到其他照片；批量导出 JPEG，可设质量和长边，保留拍摄信息。</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI：模型都随 App 安装，在手机本地运行 ============ -->
+  <section class="sec" id="ai" aria-labelledby="aiTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="aiTitle"><span class="ph">AI 在手机里算，</span><span class="ph">照片不用上传</span></h2>
+        <p>认人脸、分皮肤、找天空和主体、给人物补光，这些模型都装在 App 里，在手机本地运行，没有网络也能用。</p>
+      </div>
+      <div class="ai-grid">
+        <figure class="ai-demo">
+          <div class="ai-stage">
+            <canvas class="duo-img" id="aiPhoto" aria-hidden="true"></canvas>
+            <span class="tag tag-l" id="aiTag">原片</span>
+            <div class="looks ai-modes" id="aiModes" role="radiogroup" aria-label="AI 功能演示">
+              <button type="button" class="look" role="radio" data-mode="photo">原片</button>
+              <button type="button" class="look" role="radio" data-mode="person">AI 人物</button>
+              <button type="button" class="look" role="radio" data-mode="background">AI 背景</button>
+              <button type="button" class="look" role="radio" data-mode="relight">AI 打光</button>
+            </div>
+          </div>
+          <figcaption class="fine" id="aiCap">逆光人像：人物整个陷在暗处。</figcaption>
+        </figure>
+        <ul class="ai-list">
+          <li>
+            <h3>AI 蒙版</h3>
+            <p>主体、天空、人物、背景，一点就选中。想要的不在里面，就用“点选区域”在画面上点一下，AI 把那一块整个圈出来，再单独调曝光和颜色。</p>
+          </li>
+          <li>
+            <h3>AI 打光</h3>
+            <p>看懂人物的脸和身体朝向，给照片补主光、补光，最多三盏灯。伦勃朗光、蝴蝶光、侧光、轮廓光一键套用；灯位按住拖动，强度、柔和度、色温分开调，背景可以留着原来的光。</p>
+          </li>
+          <li>
+            <h3>人脸识别</h3>
+            <p>自动找到每张脸和五官的位置，合照里每个人分开调。瘦脸、大眼、口红、腮红、眼妆都按识别到的五官来画，不用手动对位。</p>
+          </li>
+          <li>
+            <h3>皮肤识别</h3>
+            <p>把脸和身体的皮肤跟头发、衣服、背景分开，磨皮和美白只落在皮肤上，小瑕疵自动淡化。蒙版哪里没盖到，用画笔补几笔。</p>
+          </li>
+          <li>
+            <h3>一键美颜</h3>
+            <p>轻度、标准、加强三档，点一下就修好。力度改到满意，可以存成自己的档位，下次直接用。</p>
+          </li>
+          <li>
+            <h3>AI 风格和追色</h3>
+            <p>导入 AI 风格包，整套影调一键套用，强度可调。也可以挑一张喜欢的样片当参考，AI 按画面内容和影调，把它的色彩氛围搬到你的照片上。</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 人像与局部 ============ -->
+  <section class="sec" id="portrait" aria-labelledby="portraitTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="portraitTitle"><span class="ph">修人像、调局部，</span><span class="ph">不用换软件</span></h2>
+        <p>人像有皮肤、肤色、身体、塑形、妆容、五官六组工具；局部调整可以手画，也可以交给 AI 选。</p>
+      </div>
+
+      <div class="duo">
+        <article class="duo-item duo-wide">
+          <div class="duo-media">
+            <canvas class="duo-img" data-scene="backlit" data-seed="1" aria-hidden="true"></canvas>
+            <span class="face-box" aria-hidden="true"><span class="tag">人脸 1</span></span>
+            <span class="duo-bar" aria-hidden="true">
+              <span class="pill pill-on-dark">全局</span>
+              <span class="pill pill-on-dark on">人脸 1</span>
+              <span class="pill pill-on-dark">一键美颜</span>
+            </span>
+          </div>
+          <h3>人像</h3>
+          <p>自动识别人脸，合照里每张脸可以分开调。磨皮、美白、瘦脸、大眼、口红、腮红、眼妆，还有身体皮肤的磨皮和淡瑕；一键美颜的力度可以存成自己的档位。</p>
+        </article>
+
+        <article class="duo-item">
+          <div class="duo-media duo-mask">
+            <canvas class="duo-img" id="maskPhoto" aria-hidden="true"></canvas>
+            <canvas class="duo-img duo-matte" id="maskMatte" aria-hidden="true"></canvas>
+            <span class="tag tag-l">照片</span>
+            <span class="tag tag-r">黑白遮罩</span>
+          </div>
+          <h3>局部</h3>
+          <p>用画笔、渐变、亮度范围、颜色范围，或者 AI 主体、天空、人物、背景圈出要调的地方，只改这一块的曝光和颜色。打开黑白遮罩，选中了哪里一目了然。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 工具一览：和 App 编辑器的分组一致 ============ -->
+  <section class="sec" id="tools" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="toolsTitle"><span class="ph">编辑器里的</span><span class="ph">全部工具</span></h2>
+        <p>分成六组，用法和电脑上的修图软件一样。调整都不改原片，随时撤销，也能复制到别的照片上。</p>
+      </div>
+      <div class="tools">
+        <div>
+          <h3>基础</h3>
+          <ul><li>曝光、对比度、高光、阴影</li><li>白色色阶、黑色色阶、高光压缩</li><li>白平衡：色温、色调，吸管点选</li></ul>
+        </div>
+        <div>
+          <h3>色彩</h3>
+          <ul><li>色相、自然饱和度、饱和度</li><li>曲线：亮度和红、绿、蓝</li><li>HSL：八个颜色分开调</li><li>色彩分级、黑白混色、原色校准</li></ul>
+        </div>
+        <div>
+          <h3>人像</h3>
+          <ul><li>皮肤、肤色、身体</li><li>塑形、五官、妆容</li><li>一键美颜三档，可存档位</li><li>AI 打光</li></ul>
+        </div>
+        <div>
+          <h3>效果</h3>
+          <ul><li>胶片效果：颗粒、色彩效果</li><li>色彩密度，带肤色保护</li><li>辉光、光晕</li><li>AI 风格、AI 追色</li></ul>
+        </div>
+        <div>
+          <h3>局部</h3>
+          <ul><li>画笔、渐变</li><li>亮度范围、颜色范围</li><li>AI 主体、天空、人物、背景</li><li>AI 点选区域</li></ul>
+        </div>
+        <div>
+          <h3>细节和预设</h3>
+          <ul><li>明度降噪、彩色降噪</li><li>细节与暗角</li><li>相机配置文件和调色预设</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 规格 ============ -->
+  <section class="sec" id="specs" aria-labelledby="specsTitle">
+    <div class="wrap specs-grid">
+      <h2 id="specsTitle"><span class="ph">需要什么，</span><span class="ph">支持什么</span></h2>
+      <dl class="specs">
+        <div><dt>系统</dt><dd>Android 8.0 及以上</dd></div>
+        <div><dt>有线连接</dt><dd>USB-C 或 OTG 线，PTP 协议；相机需要打开 USB 遥控模式</dd></div>
+        <div><dt>无线连接</dt><dd>同一局域网内的 PTP/IP 相机，自动搜索或手动填地址</dd></div>
+        <div><dt>FTP 接收</dt><dd>手机开热点或与相机在同一网络，相机用自带的 FTP 上传</dd></div>
+        <div><dt>照片格式</dt><dd>各品牌相机的 RAW（由 LibRaw 解码）和 JPEG</dd></div>
+        <div><dt>导出</dt><dd>sRGB JPEG，可设质量和长边，可保留拍摄信息；RAW 原片可导出 16 位 ProPhoto TIFF，也能另存原始文件；支持批量</dd></div>
+          <div><dt>AI</dt><dd>人脸、皮肤、天空、主体、点选和打光模型随 App 安装，在手机本地运行；AI 风格和追色需要另外导入模型包</dd></div>
+        <div><dt>保存位置</dt><dd>Pictures/PixelGrade，或应用专属目录</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 下载 ============ -->
+  <section class="get" id="download" aria-labelledby="getTitle">
+    <div class="wrap get-grid">
+      <h2 class="get-title" id="getTitle">带上相机和手机，<br>拍一组试试。</h2>
+      <div class="get-side">
+        <!-- 有了下载地址后换回：<a class="btn btn-ink btn-lg" href="下载地址">下载 Android 版</a> -->
+        <span class="btn btn-soon btn-lg">Android 版即将上线</span>
+        <p class="fine">版本 1.0.1，需要 Android 8.0 或更高版本</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="s-foot s-flush"><div class="s-wrap s-foot-row"><span class="s-foot-name">Midsumm3r</span><span class="s-foot-copy">© 2023–2026 Xie Xiang Hua</span><span class="s-social"><a href="mailto:862628297@qq.com" aria-label="邮箱" title="邮箱"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.5l8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a><a href="https://unsplash.com/@xiexianghua" aria-label="Unsplash" title="Unsplash" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5h7v5h-7zM3.5 11h5v4.5h7V11h5v9.5h-17z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/xiexianghua/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a><a href="https://weibo.com/u/3597846313" aria-label="微博" title="微博" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 19.5c-4 0-7.2-1.9-7.2-4.6 0-1.5 1-3.3 2.6-4.9 2.2-2.2 4.8-3.2 5.8-2.2.4.4.5 1.2.2 2.1-.1.4.4.2.4.2 1.9-.8 3.6-.8 4.2.1.3.5.3 1.1 0 1.8-.1.3 0 .4.3.5 1.3.4 2.7 1.4 2.7 3 0 2.4-3.5 4-9 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.5 4.5a4 4 0 014 4M16 7.2a1.6 1.6 0 011.8 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></span></div><p class="s-wrap s-foot-note">PixelGrade 页面中的照片和界面示意图由程序生成，调色为示意效果。Inter 字体按 SIL Open Font License 1.1 使用。</p></footer>
+
+<!-- 应用图标（docs/design/app-icon/launcher-icon.svg），改成跟随文字颜色 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pg-mark" viewBox="0 0 512 512">
+    <path fill="currentColor" fill-rule="evenodd" d="M117 317V94A4 4 0 0 1 121 90H270A123 123 0 0 1 393 213A123 123 0 0 1 270 336H217.32L175.58 363.83L150.83 347.33L217.32 303H270A90 90 0 0 0 360 213A90 90 0 0 0 270 123H155V291.67ZM130.5 101H178V112H141.5V148.5H130.5ZM213.99 292L131 347.33L175.58 377.05L217.32 349.22V363.64L175.58 391.47L139.55 367.45A5.5 5.5 0 0 0 133.45 376.6L175.58 404.69L217.32 376.86V392A28 28 0 0 1 189.32 420H121A4 4 0 0 1 117 416V330.22L217.83 263H270A50 50 0 0 0 320 213A50 50 0 0 0 270 163H198V263L166 284.33V134H270A79 79 0 0 1 349 213A79 79 0 0 1 270 292Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" d="M218 250C226.37 235.51 244.28 228.22 260 222.5C275.72 216.78 293.63 209.49 302 195"/>
+    <path fill="currentColor" d="M210 250a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM252 222.5a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM294 195a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/>
+  </symbol>
+</svg>
+
+<script src="js/icons.js?v=793d4da1"></script>
+<script src="js/scenes.js?v=15ff33cb"></script>
+<script src="js/grade.js?v=fdc91f75"></script>
+<script src="js/landing.js?v=8ae3c0c6"></script>
+</body>
+</html>

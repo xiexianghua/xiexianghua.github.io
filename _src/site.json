@@ -1,0 +1,96 @@
+{
+ "name": "Midsumm3r",
+ "owner": "Xie Xiang Hua",
+ "since": 2023,
+ "url": "https://midsumm3r.eu.org",
+ "description": "Midsumm3r 的摄影作品，和正在做的安卓应用 PixelGrade。",
+ "lead": "一名野生的摄影师，喜欢拍各种花，向往诗和远方。现在也在做 PixelGrade，一个连上相机就能在手机上拍摄、调 RAW 的安卓应用。",
+ "photos_lead": "2022 年冬天到 2023 年春天拍的花、风景和人，一共五组。点开一组，再点任意一张看大图。",
+ "featured": [
+  [
+   "2023-04-yuejiancao",
+   3
+  ],
+  [
+   "2022-12-aiwanting",
+   4
+  ],
+  [
+   "2023-04-lieshi-park",
+   11
+  ],
+  [
+   "2023-03-youcaihua",
+   11
+  ],
+  [
+   "2023-03-wangyuehu",
+   1
+  ],
+  [
+   "2022-12-aiwanting",
+   1
+  ]
+ ],
+ "pixelgrade_src": "../pixel-grade/docs/landing",
+ "pixelgrade": {
+  "summary": "给摄影师用的安卓拍摄工作台。用 USB 线、Wi-Fi 或 FTP 连上相机，照片传进来就套好调色，挑片、精修、导出都在手机上做完。",
+  "points": [
+   "连相机：USB、Wi-Fi、FTP",
+   "RAW 调色：曲线、HSL、色彩分级",
+   "本机 AI：蒙版、打光、人像"
+  ],
+  "status": "Android 版即将上线",
+  "foot_note": "PixelGrade 页面中的照片和界面示意图由程序生成，调色为示意效果。Inter 字体按 SIL Open Font License 1.1 使用。"
+ },
+ "about": {
+  "photo": "/about/me.jpg",
+  "photo_alt": "Midsumm3r 的照片",
+  "intro": "一名野生的摄影师，喜欢拍摄各种花，向往诗和远方。",
+  "quotes": [
+   {
+    "lang": "en",
+    "text": "I might hate myself tomorrow, but I on my way tonight."
+   },
+   {
+    "lang": "zh-CN",
+    "text": "路漫漫其修远兮，吾将上下而求索。"
+   }
+  ],
+  "hobbies": [
+   "拍照",
+   "修图",
+   "听音乐",
+   "看电影",
+   "折腾 ALL-IN-ONE 服务器"
+  ],
+  "motto": "人生总要有一直追求的东西，无论你身在什么样的环境，自我提升总是必要的！",
+  "making": "PixelGrade：一个安卓拍摄工作台。用 USB 线、Wi-Fi 或 FTP 连上相机，在手机上取景、按快门，照片传进来就套好调色；RAW 调色、人像精修、局部蒙版和本机 AI 都在手机上完成。"
+ },
+ "social": [
+  {
+   "id": "mail",
+   "label": "邮箱",
+   "handle": "862628297@qq.com",
+   "url": "mailto:862628297@qq.com"
+  },
+  {
+   "id": "unsplash",
+   "label": "Unsplash",
+   "handle": "@xiexianghua",
+   "url": "https://unsplash.com/@xiexianghua"
+  },
+  {
+   "id": "instagram",
+   "label": "Instagram",
+   "handle": "xiexianghua",
+   "url": "https://www.instagram.com/xiexianghua/"
+  },
+  {
+   "id": "weibo",
+   "label": "微博",
+   "handle": "weibo.com/u/3597846313",
+   "url": "https://weibo.com/u/3597846313"
+  }
+ ]
+}

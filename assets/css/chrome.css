@@ -1,0 +1,45 @@
+/* 全站共用的顶栏和页脚。本站页面和 /pixelgrade/ 产品页都加载这一份。
+   类名都带 s- 前缀，不和产品页自己的 .nav / .brand / .foot 冲突；
+   颜色和字体变量（--ground、--ink、--font ……）由 base.css 或产品页的 landing.css 提供，两边取值相同。 */
+
+.s-wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 56px); }
+
+/* ---------- 顶栏 ---------- */
+.s-bar { position: relative; z-index: 30; background: var(--ground); border-bottom: 1px solid var(--line); }
+.s-bar-row { display: flex; align-items: center; gap: 24px; height: 56px; }
+.s-name {
+  font-family: var(--font); font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1;
+  color: var(--ink); text-decoration: none;
+}
+.s-links { display: flex; gap: clamp(18px, 2.4vw, 28px); margin-left: auto; }
+.s-links a {
+  font-family: var(--font); font-size: 15px; font-weight: 500; line-height: 1;
+  color: var(--muted); text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.s-links a:hover, .s-links a[aria-current] { color: var(--ink); }
+.s-links a[aria-current] { font-weight: 600; }
+
+/* ---------- 页脚 ---------- */
+.s-foot { margin-top: clamp(96px, 11vw, 160px); border-top: 1px solid var(--line); font-family: var(--font); }
+.s-foot.s-flush { margin-top: 0; }  /* 产品页的下载区自带下边距 */
+.s-foot-row { display: flex; align-items: center; gap: 24px; padding-top: 28px; padding-bottom: 40px; }
+.s-foot-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.s-foot-copy { font-size: 13px; color: var(--muted); }
+.s-social { display: flex; gap: 6px; margin-left: auto; }
+.s-social a {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  color: var(--ink); text-decoration: none;
+  transition: background-color 150ms var(--ease);
+}
+.s-social a:hover { background: var(--quiet); }
+.s-social svg { width: 19px; height: 19px; }
+.s-foot-note { padding-bottom: 40px; margin-top: -16px; max-width: 46em; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .s-bar-row { height: 52px; }
+  .s-name { font-size: 16px; }
+  .s-links a { font-size: 14.5px; }
+  .s-foot-row { flex-wrap: wrap; row-gap: 8px; }
+  .s-social { margin-left: -10px; width: 100%; }
+}
