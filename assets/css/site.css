@@ -1,60 +1,5 @@
-/* 首页、作品、单组照片、看大图、关于和 404。基础变量和按钮在 base.css，顶栏和页脚在 chrome.css。 */
-
-/* ================= 首页 ================= */
-.h-intro { padding-top: clamp(56px, 9vw, 128px); }
-.h-name {
-  font-size: clamp(64px, 13vw, 188px); font-weight: 700; line-height: .92; letter-spacing: -.05em;
-  margin-left: -.04em;  /* 大字号的 M 左侧留白在视觉上偏右，往回收一点 */
-}
-.h-lead {
-  margin-top: clamp(28px, 3vw, 40px); max-width: 32em;
-  font-size: clamp(17px, 1.5vw, 20px); line-height: 1.7; color: var(--ink-2);
-}
-
-.h-duo {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start;
-  margin-top: clamp(64px, 8vw, 120px);
-}
-.h-photos { grid-column: 1 / 8; }
-.h-head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
-.h-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
-.h-head .muted { font-size: 14px; }
-.h-head .go { margin-left: auto; }
-
-.h-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; align-items: start; }
-.h-pick-col { display: grid; gap: 16px; }
-.h-pick-col + .h-pick-col { margin-top: clamp(48px, 7vw, 104px); }  /* 右列往下错开 */
-.h-pick a { display: block; border-radius: var(--r-photo); overflow: hidden; background: var(--quiet); }
-.h-pick img { width: 100%; transition: opacity 200ms var(--ease); }
-.h-pick a:hover img { opacity: .9; }
-
-.h-pg {
-  grid-column: 9 / 13; position: sticky; top: 32px;
-  padding: 32px 30px 30px; border-radius: var(--r-sheet); background: var(--quiet);
-}
-.h-pg-mark { width: 52px; height: 52px; color: var(--ink); }
-.h-pg-kicker { margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.h-pg h2 { margin-top: 6px; font-size: clamp(34px, 3.3vw, 46px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
-.h-pg > p:not(.h-pg-kicker):not(.fine) { margin-top: 16px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
-.h-pg-points { margin-top: 22px; }
-.h-pg-points li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500; }
-.h-pg-points li:last-child { border-bottom: 1px solid var(--line); }
-.h-pg .btn { margin-top: 26px; width: 100%; }
-.h-pg .fine { margin-top: 12px; text-align: center; }
-
-.h-recent { margin-top: clamp(88px, 10vw, 144px); }
-
-/* 一组一行的清单：缩略图、标题、日期、张数 */
-.rows { margin-top: 8px; }
-.row {
-  display: grid; grid-template-columns: 132px minmax(0, 1fr) auto auto 24px; align-items: center; column-gap: 28px;
-  padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none;
-}
-.row-img { width: 132px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-photo); background: var(--quiet); }
-.row-title { font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
-.row-date, .row-n { font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.row-go { justify-self: end; font-size: 18px; transition: transform 150ms var(--ease); }
-.row:hover .row-go { transform: translateX(3px); }
+/* 作品、单组照片、看大图、关于和 404。首页是产品页，样式在 /assets/pixelgrade/css/landing.css。
+   基础变量和按钮在 base.css，顶栏和页脚在 chrome.css（产品页也加载）。 */
 
 /* ================= 作品（全部拍摄） ================= */
 .p-head { padding-top: clamp(56px, 8vw, 112px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
@@ -176,13 +121,6 @@ html.v-open { overflow: hidden; }
 
 /* ================= 窄屏 ================= */
 @media (max-width: 1080px) {
-  .h-photos { grid-column: 1 / 13; }
-  .h-pg { grid-column: 1 / 13; position: static; margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; padding: 36px; }
-  .h-pg > * { grid-column: 1; }
-  .h-pg-points, .h-pg .btn, .h-pg .fine { grid-column: 2; }
-  .h-pg-points { grid-row: 1 / 4; margin-top: 0; align-self: start; }
-  .h-pg .btn { grid-row: 4; align-self: start; margin-top: 16px; }
-  .h-pg .fine { grid-row: 5; }
   .p-head h1 { grid-column: 1 / 13; }
   .p-head p { grid-column: 1 / 10; margin-top: 20px; }
   .p-cover, .p-album-r .p-cover { grid-column: 1 / 13; grid-row: 1; }
@@ -193,20 +131,10 @@ html.v-open { overflow: hidden; }
 
 @media (max-width: 760px) {
   .a-grid { --row: 200px; gap: 6px; }
-  .h-pg { display: block; padding: 28px 24px 24px; }
-  .h-pg-points { margin-top: 22px; }
-  .row { grid-template-columns: 96px minmax(0, 1fr) 20px; column-gap: 16px; row-gap: 2px; }
-  .row-img { width: 96px; grid-row: 1 / 3; }
-  .row-title { grid-column: 2; }
-  .row-date { grid-column: 2; grid-row: 2; }
-  .row-n { display: none; }
-  .row-go { grid-column: 3; grid-row: 1 / 3; }
   .v-nav { display: none; }
 }
 
 @media (max-width: 640px) {
-  .h-pick { gap: 10px; }
-  .h-pick-col { gap: 10px; }
   .p-head p { grid-column: 1 / 13; font-size: 16px; }
   .a-grid { --row: 130px; gap: 4px; }
   .a-pager b { font-size: 18px; }

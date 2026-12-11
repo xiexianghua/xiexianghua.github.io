@@ -1,0 +1,58 @@
+/* 自有线性图标：24 网格，1.6 线宽，圆头圆角。 */
+(function () {
+  const PG = (window.PG = window.PG || {});
+  const dot = (x, y, r = 1.1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+  const I = {
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    chevD: '<path d="M6 9l6 6 6-6"/>',
+    chevR: '<path d="M9 6l6 6-6 6"/>',
+    undo: '<path d="M8 6L4 10l4 4"/><path d="M4 10h10a5 5 0 010 10h-3"/>',
+    redo: '<path d="M16 6l4 4-4 4"/><path d="M20 10H10a5 5 0 000 10h3"/>',
+    compare: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 3v18"/>',
+    crop: '<path d="M7 3v14h14"/><path d="M3 7h14v14"/>',
+    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    more: dot(5, 12, 1.4) + dot(12, 12, 1.4) + dot(19, 12, 1.4),
+    export: '<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5"/>',
+    import: '<path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19.5h14"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    reset: '<path d="M5 12a7 7 0 107-7H8"/><path d="M10.5 2.5L8 5l2.5 2.5"/>',
+    dropper: '<path d="M13 6.5l4.5 4.5"/><path d="M11.5 8L4.5 15v4.5H9l7-7"/><path d="M14.5 5l1.8-1.8a2 2 0 012.8 0l1.7 1.7a2 2 0 010 2.8L19 9.5"/>',
+    star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/>',
+    sliders: '<path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v9M19 17v3"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="15" r="2"/>',
+    drop: '<path d="M12 3.5c3.5 4 6 6.9 6 10.2a6 6 0 01-12 0c0-3.3 2.5-6.2 6-10.2z"/><path d="M9 14a3 3 0 003 3"/>',
+    face: '<circle cx="12" cy="12" r="8.5"/><path d="M9 10v1M15 10v1"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/>',
+    sparkle: '<path d="M11 4l1.6 4.4L17 10l-4.4 1.6L11 16l-1.6-4.4L5 10l4.4-1.6z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>',
+    mask: '<rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke-dasharray="2.5 3"/><circle cx="12" cy="12" r="4.5"/>',
+    detail: '<path d="M12 3.5l8.5 15h-17z"/><path d="M12 9.5l4 7H8z"/>',
+    preset: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 4v5M15 4v5"/><circle cx="12" cy="14.5" r="2.5"/>',
+    camera: '<path d="M4 8.5A1.5 1.5 0 015.5 7H8l1.5-2.5h5L16 7h2.5A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/><circle cx="12" cy="13" r="3.5"/>',
+    sun: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+    bloom: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="1.5 3.2"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>',
+    link: '<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.6 7.4l3.6 3M17.4 7.4l-3.6 3M12 14.5V18"/>',
+    gear: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3"/>',
+    wifi: '<path d="M3.5 9.5a12.5 12.5 0 0117 0M6.5 13a8 8 0 0111 0M9.5 16.5a3.6 3.6 0 015 0"/>' + dot(12, 19.5, .9),
+    usb: '<path d="M12 21V5"/><path d="M9.5 7.5L12 4l2.5 3.5"/><path d="M12 15l-4-2.5V10M12 17l4-2.5V11"/><circle cx="8" cy="8.7" r="1.3"/><circle cx="16" cy="9.7" r="1.3"/>',
+    server: '<rect x="4" y="4.5" width="16" height="6" rx="2"/><rect x="4" y="13.5" width="16" height="6" rx="2"/>' + dot(7.5, 7.5, .9) + dot(7.5, 16.5, .9),
+    laptop: '<rect x="5" y="5" width="14" height="10" rx="1.8"/><path d="M3 18.5h18"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff: '<path d="M4 4l16 16"/><path d="M9.5 6a9 9 0 012.5-.4c6 0 9.5 6.4 9.5 6.4a16 16 0 01-3 3.7M6.2 7.6A15.6 15.6 0 002.5 12S6 18.5 12 18.5a9 9 0 003.4-.7"/>',
+    trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/>',
+    sync: '<path d="M4 12a8 8 0 0113.7-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 01-13.7 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
+    sort: '<path d="M7 5v14M4 16l3 3 3-3M14 7h6M14 12h4.5M14 17h3"/>',
+    image: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l5-4.5 3.5 3 3-2.5 4 4"/>',
+    focus: '<path d="M4 9V6a2 2 0 012-2h3M15 4h3a2 2 0 012 2v3M20 15v3a2 2 0 01-2 2h-3M9 20H6a2 2 0 01-2-2v-3"/><circle cx="12" cy="12" r="1.5"/>',
+    lines: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.2 4.5v15M14.8 4.5v15M3.5 9.5h17M3.5 14.5h17"/>',
+    battery: '<rect x="3" y="8" width="16" height="9" rx="2.2"/><path d="M21 11v3"/><rect x="5" y="10" width="9" height="5" rx="1" fill="currentColor" stroke="none"/>',
+    card: '<path d="M7 3.5h8l3 3V19a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 016 19V5a1.5 1.5 0 011-1.5z"/><path d="M9.5 7v3M12.5 7v3"/>',
+    alert: '<path d="M12 7.5v5.5"/>' + dot(12, 16.4, 1.15),
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/>' + dot(12, 7.8, 1.1),
+    folder: '<path d="M3.5 7.5A2 2 0 015.5 5.5h4l2 2.5h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/>',
+  };
+  PG.iconNames = Object.keys(I);
+  PG.icon = (name, size = 20) =>
+    `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || ''}</svg>`;
+})();

@@ -3,44 +3,10 @@
  "owner": "Xie Xiang Hua",
  "since": 2023,
  "url": "https://midsumm3r.eu.org",
- "description": "Midsumm3r 的摄影作品，和正在做的安卓应用 PixelGrade。",
- "lead": "一名野生的摄影师，喜欢拍各种花，向往诗和远方。现在也在做 PixelGrade，一个连上相机就能在手机上拍摄、调 RAW 的安卓应用。",
+ "description": "PixelGrade：连上相机，在手机上拍摄、调 RAW 的安卓应用。也放着 Midsumm3r 的摄影作品。",
  "photos_lead": "2022 年冬天到 2023 年春天拍的花、风景和人，一共五组。点开一组，再点任意一张看大图。",
- "featured": [
-  [
-   "2023-04-yuejiancao",
-   3
-  ],
-  [
-   "2022-12-aiwanting",
-   4
-  ],
-  [
-   "2023-04-lieshi-park",
-   11
-  ],
-  [
-   "2023-03-youcaihua",
-   11
-  ],
-  [
-   "2023-03-wangyuehu",
-   1
-  ],
-  [
-   "2022-12-aiwanting",
-   1
-  ]
- ],
- "pixelgrade_src": "../pixel-grade/docs/landing",
+ "pixelgrade_src": "_src/pixelgrade",
  "pixelgrade": {
-  "summary": "给摄影师用的安卓拍摄工作台。用 USB 线、Wi-Fi 或 FTP 连上相机，照片传进来就套好调色，挑片、精修、导出都在手机上做完。",
-  "points": [
-   "连相机：USB、Wi-Fi、FTP",
-   "RAW 调色：曲线、HSL、色彩分级",
-   "本机 AI：蒙版、打光、人像"
-  ],
-  "status": "Android 版即将上线",
   "foot_note": "PixelGrade 页面中的照片和界面示意图由程序生成，调色为示意效果。Inter 字体按 SIL Open Font License 1.1 使用。"
  },
  "about": {

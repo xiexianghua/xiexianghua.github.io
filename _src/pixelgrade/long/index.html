@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>PixelGrade 朋友圈长图</title>
+<link rel="stylesheet" href="../css/landing.css">
+<link rel="stylesheet" href="long.css">
+</head>
+<body>
+<!-- 朋友圈长图：宽 1080，截图都是 PixelGrade 1.0.1 在手机上的真实界面（shots/，由 prepare_shots.py 生成）。
+     导出：python export.py -->
+<main class="long" id="long">
+
+  <!-- 首屏 -->
+  <section class="l-hero">
+    <header class="l-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade<span>安卓拍摄工作台</span></header>
+    <h1>相机拍，<br>手机调。</h1>
+    <p class="l-lead">连上相机拍，照片传进手机，挑片、调色、修人像、导出，一部手机做完。</p>
+    <div class="l-hero-phones">
+      <figure class="dev"><div class="ph-screen"><img src="shots/library.jpg" alt="图库"></div></figure>
+      <figure class="dev"><div class="ph-screen"><img src="shots/editor.jpg" alt="编辑器"></div></figure>
+    </div>
+  </section>
+
+  <!-- 连接 -->
+  <section class="l-sec">
+    <h2><span class="ph-k">三种方式，</span><span class="ph-k">连上手边的相机</span></h2>
+    <p class="l-p">USB 线直连最稳；同一个 Wi-Fi 里自动搜索相机；相机只会 FTP 上传，就让手机当 FTP 服务器，拍一张传一张。</p>
+    <div class="l-connect">
+      <figure class="dev"><div class="ph-screen"><img src="shots/connect-usb.jpg" alt="连接页，USB"></div></figure>
+      <div class="l-cards">
+        <img class="l-card" src="shots/connect-wifi-card.jpg" alt="连接页，局域网相机">
+        <img class="l-card" src="shots/connect-ftp-card.jpg" alt="连接页，FTP 接收">
+      </div>
+    </div>
+  </section>
+
+  <!-- 图库 -->
+  <section class="l-sec l-split">
+    <div class="l-text">
+      <h2><span class="ph-k">几百张里，</span><span class="ph-k">挑出要的</span><span class="ph-k">那几张</span></h2>
+      <dl class="l-facts">
+        <div><dt>按日期排好</dt><dd>照片按拍摄日期分组，RAW 和调过的一眼看出来</dd></div>
+        <div><dt>做记号</dt><dd>打星、标旗标、贴色标，多选批量标</dd></div>
+        <div><dt>找照片</dt><dd>按评分、旗标、色标筛选，搜文件名</dd></div>
+      </dl>
+    </div>
+    <figure class="dev"><div class="ph-screen"><img src="shots/library-2.jpg" alt=""></div></figure>
+  </section>
+
+  <!-- 调色 -->
+  <section class="l-sec">
+    <h2><span class="ph-k">RAW 直接</span><span class="ph-k">在手机上调</span></h2>
+    <p class="l-p">曝光、对比度、高光、阴影一屏排开；白平衡可以点选；HSL 八个颜色分开调色相、饱和度和明亮度。</p>
+    <div class="l-row l-row-3">
+      <figure class="dev"><div class="ph-screen"><img src="shots/grade-light.jpg" alt=""></div><figcaption>亮度</figcaption></figure>
+      <figure class="dev"><div class="ph-screen"><img src="shots/grade-wb.jpg" alt=""></div><figcaption>白平衡</figcaption></figure>
+      <figure class="dev"><div class="ph-screen"><img src="shots/grade-hsl.jpg" alt=""></div><figcaption>HSL</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 对比 -->
+  <section class="l-sec l-split l-split-rev">
+    <figure class="dev"><div class="ph-screen"><img src="shots/compare.jpg" alt=""></div></figure>
+    <div class="l-text">
+      <h2><span class="ph-k">改了多少，</span><span class="ph-k">拖一下</span><span class="ph-k">就知道</span></h2>
+      <p class="l-p">分屏比较：左边原图，右边调整后，中线随手拖。</p>
+      <p class="l-p">底下的胶片栏随时换照片，调好的参数点“同步”就用到其他照片上。</p>
+    </div>
+  </section>
+
+  <!-- 人像 -->
+  <section class="l-sec">
+    <h2><span class="ph-k">修人像，</span><span class="ph-k">不用换软件</span></h2>
+    <p class="l-p">自动识别人脸，一键美颜分轻度、标准、加强三档；皮肤、肤色、身体、塑形、妆容都能细调。识别在手机本地完成，不用联网。</p>
+    <div class="l-row l-row-3">
+      <figure class="dev"><div class="ph-screen"><img src="shots/portrait.jpg" alt=""></div><figcaption>人像工具</figcaption></figure>
+      <figure class="dev"><div class="ph-screen"><img src="shots/portrait-skin.jpg" alt=""></div><figcaption>皮肤平滑</figcaption></figure>
+      <figure class="dev"><div class="ph-screen"><img src="shots/portrait-shape.jpg" alt=""></div><figcaption>塑形</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 局部和效果 -->
+  <section class="l-sec">
+    <h2><span class="ph-k">只调</span><span class="ph-k">想调的那一块</span></h2>
+    <div class="l-row l-row-2">
+      <figure class="dev"><div class="ph-screen"><img src="shots/mask.jpg" alt=""></div><figcaption>局部蒙版</figcaption><p>亮度范围、颜色范围、渐变、画笔，还有 AI 主体、天空、人物、背景，一点就选中。</p></figure>
+      <figure class="dev"><div class="ph-screen"><img src="shots/effects.jpg" alt=""></div><figcaption>效果</figcaption><p>胶片效果、色彩密度、辉光、光晕，还有 AI 风格。</p></figure>
+    </div>
+  </section>
+
+  <!-- 导出 -->
+  <section class="l-sec l-split">
+    <div class="l-text">
+      <h2><span class="ph-k">调好，</span><span class="ph-k">直接导出</span></h2>
+      <dl class="l-facts">
+        <div><dt>sRGB JPEG</dt><dd>发朋友圈、发客户，质量可调</dd></div>
+        <div><dt>16-bit TIFF</dt><dd>ProPhoto 色彩空间，留给后期</dd></div>
+        <div><dt>原始文件</dt><dd>RAW 原片另存一份</dd></div>
+        <div><dt>批量导出</dt><dd>多选一组照片，一次导完</dd></div>
+      </dl>
+    </div>
+    <figure class="dev"><div class="ph-screen"><img src="shots/export.jpg" alt=""></div></figure>
+  </section>
+
+  <!-- 结尾 -->
+  <section class="l-end">
+    <h2>带上相机和手机，<br>拍一组试试。</h2>
+    <div class="l-end-row">
+      <span class="l-brand l-brand-sm"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade</span>
+      <span class="l-end-note">适用于 Android 8.0 及以上</span>
+    </div>
+    <p class="l-fine">截图均来自 PixelGrade 1.0.1 安卓版</p>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pg-mark" viewBox="0 0 512 512">
+    <path fill="currentColor" fill-rule="evenodd" d="M117 317V94A4 4 0 0 1 121 90H270A123 123 0 0 1 393 213A123 123 0 0 1 270 336H217.32L175.58 363.83L150.83 347.33L217.32 303H270A90 90 0 0 0 360 213A90 90 0 0 0 270 123H155V291.67ZM130.5 101H178V112H141.5V148.5H130.5ZM213.99 292L131 347.33L175.58 377.05L217.32 349.22V363.64L175.58 391.47L139.55 367.45A5.5 5.5 0 0 0 133.45 376.6L175.58 404.69L217.32 376.86V392A28 28 0 0 1 189.32 420H121A4 4 0 0 1 117 416V330.22L217.83 263H270A50 50 0 0 0 320 213A50 50 0 0 0 270 163H198V263L166 284.33V134H270A79 79 0 0 1 349 213A79 79 0 0 1 270 292Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" d="M218 250C226.37 235.51 244.28 228.22 260 222.5C275.72 216.78 293.63 209.49 302 195"/>
+    <path fill="currentColor" d="M210 250a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM252 222.5a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM294 195a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/>
+  </symbol>
+</svg>
+
+<script>
+  // 给每个手机画面加一条统一的状态栏（截图里原来的状态栏已经擦掉）；?export=1 时给导出脚本用
+  (function () {
+    const bar = '<div class="ph-sb" aria-hidden="true"><span>10:24</span><span class="ph-sb-r">' +
+      '<svg viewBox="0 0 24 24"><path d="M3.5 9.5a12.5 12.5 0 0117 0M6.5 13a8 8 0 0111 0M9.5 16.5a3.6 3.6 0 015 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/></svg>' +
+      '<svg viewBox="0 0 28 14"><rect x="1" y="1.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.2" y="3.7" width="17.6" height="6.6" rx="1.4" fill="currentColor"/><path d="M25.5 5.2v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</span></div>';
+    document.querySelectorAll('.ph-screen').forEach((s) => s.insertAdjacentHTML('beforeend', bar));
+    const q = new URLSearchParams(location.search);
+    if (q.has('export')) document.documentElement.classList.add('export');
+    // 导出脚本分段截图：整页往上平移 y 像素
+    if (q.has('y')) document.getElementById('long').style.transform = `translateY(-${+q.get('y') || 0}px)`;
+    // 手机画面都定了宽高比，页面高度不取决于图片；等字体和图片都到了再记一次高度
+    const measure = () => {
+      document.documentElement.dataset.height = String(Math.ceil(document.getElementById('long').getBoundingClientRect().height));
+    };
+    measure();
+    addEventListener('load', () => document.fonts.ready.then(() => {
+      measure();
+      document.documentElement.dataset.ready = '1';
+    }));
+  })();
+</script>
+</body>
+</html>

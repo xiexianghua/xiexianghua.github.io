@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelGrade 朋友圈配图</title>
+<link rel="stylesheet" href="../css/landing.css">
+<link rel="stylesheet" href="share.css">
+</head>
+<body>
+<!-- 朋友圈配图：每张 1080 × 1080。直接打开看全部；加 ?card=1 … ?card=6 只显示一张（export.py 用它截图）。 -->
+
+<!-- 1 封面 -->
+<section class="card" data-card="1">
+  <header class="c-head"><span class="c-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade</span><span class="c-tagline">安卓拍摄工作台</span></header>
+  <h1 class="c-xl">相机拍，<br>手机调。</h1>
+  <div class="c-compare">
+    <canvas class="c-fill" data-scene="dusk" data-seed="0" data-grade="flat"></canvas>
+    <canvas class="c-fill c-after" data-scene="dusk" data-seed="0" data-grade="warm"></canvas>
+    <span class="c-tag c-tag-l">原片</span>
+    <span class="c-tag c-tag-r">暖调</span>
+    <span class="c-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+  </div>
+  <p class="c-foot">用 USB 线或 Wi-Fi 连上相机，照片传进来就调好。</p>
+</section>
+
+<!-- 2 自动调色 -->
+<section class="card" data-card="2">
+  <header class="c-head"><span class="c-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade</span><span class="c-tagline">安卓拍摄工作台</span></header>
+  <h2 class="c-lg"><span class="ph">照片传进来，</span><span class="ph">已经调好了。</span></h2>
+  <p class="c-p">选好拍摄预设，相机拍一张，手机上就多一张成片。</p>
+  <div class="c-looks">
+    <figure><canvas class="c-fill" data-scene="dunes" data-seed="6" data-grade="flat"></canvas><span class="c-tag c-tag-l">原片</span></figure>
+    <figure><canvas class="c-fill" data-scene="dunes" data-seed="6" data-grade="clear"></canvas><span class="c-tag c-tag-l">通透</span></figure>
+    <figure><canvas class="c-fill" data-scene="dunes" data-seed="6" data-grade="warm"></canvas><span class="c-tag c-tag-l">暖调</span></figure>
+    <figure><canvas class="c-fill" data-scene="dunes" data-seed="6" data-grade="cool"></canvas><span class="c-tag c-tag-l">冷调</span></figure>
+    <figure><canvas class="c-fill" data-scene="dunes" data-seed="6" data-grade="rich"></canvas><span class="c-tag c-tag-l">浓郁</span></figure>
+    <figure><canvas class="c-fill" data-scene="dunes" data-seed="6" data-grade="mono"></canvas><span class="c-tag c-tag-l">黑白</span></figure>
+  </div>
+</section>
+
+<!-- 3 连接 -->
+<section class="card" data-card="3">
+  <header class="c-head"><span class="c-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade</span><span class="c-tagline">安卓拍摄工作台</span></header>
+  <h2 class="c-lg"><span class="ph">三种方式，</span><span class="ph">连上手边的相机</span></h2>
+  <ul class="c-ways">
+    <li><span class="c-ic" data-ic="usb" data-size="44"></span><div><h3>USB 线直连</h3><p>USB-C 或 OTG 线直连，实时取景、遥控快门。</p></div></li>
+    <li><span class="c-ic" data-ic="wifi" data-size="44"></span><div><h3>同一个 Wi-Fi</h3><p>自动搜索局域网里的相机，也能手动填地址。</p></div></li>
+    <li><span class="c-ic" data-ic="server" data-size="44"></span><div><h3>FTP 接收</h3><p>相机用自带的 FTP 上传，拍一张传一张。</p></div></li>
+  </ul>
+</section>
+
+<!-- 4 拍摄 -->
+<section class="card" data-card="4">
+  <header class="c-head"><span class="c-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade</span><span class="c-tagline">安卓拍摄工作台</span></header>
+  <h2 class="c-lg c-md"><span class="ph">取景、对焦、按快门，</span><span class="ph">都在手机上</span></h2>
+  <div class="c-split">
+    <dl class="c-facts">
+      <div><dt>实时取景</dt><dd>网格线、画面旋转、专注取景</dd></div>
+      <div><dt>拍摄参数</dt><dd>快门、光圈、ISO、曝光补偿</dd></div>
+      <div><dt>拍摄预设</dt><dd>照片传进来，自动套用调色</dd></div>
+    </dl>
+    <div class="phone c-phone">
+      <div class="screen">
+        <div class="sb"><span>10:24</span><span class="sb-r"><span data-ic="wifi" data-size="11"></span><span data-ic="battery" data-size="12"></span></span></div>
+        <div class="app-top">
+          <span data-ic="back" data-size="16"></span>
+          <span class="app-top-title">USB 相机</span>
+          <span class="pill pill-quiet pill-xs">已连接</span>
+        </div>
+        <div class="lv">
+          <canvas class="lv-img" data-scene="coast" data-seed="2"></canvas>
+          <span class="lv-tag">LIVE</span>
+          <span class="lv-grid"></span>
+          <span class="lv-af"></span>
+        </div>
+        <div class="params">
+          <div><span>快门</span><b>1/250</b></div>
+          <div><span>光圈</span><b>f/2.8</b></div>
+          <div><span>ISO</span><b>400</b></div>
+          <div><span>曝光</span><b>+0.3</b></div>
+        </div>
+        <div class="shutter-row">
+          <canvas class="last-shot" data-scene="lake" data-seed="5"></canvas>
+          <span class="shutter"><i></i></span>
+          <span class="round-btn" data-ic="sliders" data-size="16"></span>
+        </div>
+        <div class="tabbar">
+          <span><i data-ic="image" data-size="15"></i>图库</span>
+          <span class="on"><i data-ic="camera" data-size="15"></i>拍摄</span>
+          <span><i data-ic="link" data-size="15"></i>连接</span>
+          <span><i data-ic="gear" data-size="15"></i>设置</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 图库 -->
+<section class="card" data-card="5">
+  <header class="c-head"><span class="c-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade</span><span class="c-tagline">安卓拍摄工作台</span></header>
+  <h2 class="c-lg c-md"><span class="ph">几百张里，</span><span class="ph">挑出要的那几张</span></h2>
+  <div class="c-split c-split-rev">
+    <div class="phone c-phone">
+      <div class="screen">
+        <div class="sb"><span>18:02</span><span class="sb-r"><span data-ic="wifi" data-size="11"></span><span data-ic="battery" data-size="12"></span></span></div>
+        <div class="lib-head">
+          <div>
+            <p class="lib-title">图库</p>
+            <p class="lib-count"><b>128</b> 张照片　<b>36</b> 张已调</p>
+          </div>
+          <div class="lib-acts">
+            <span class="round-btn" data-ic="folder" data-size="14"></span>
+            <span class="round-btn round-ink" data-ic="import" data-size="14"></span>
+          </div>
+        </div>
+        <div class="lib-search"><span data-ic="search" data-size="13"></span>搜索文件名</div>
+        <div class="lib-chips">
+          <span class="pill pill-quiet pill-xs">筛选</span>
+          <span class="pill pill-ink pill-xs">4 星及以上</span>
+          <span class="pill pill-quiet pill-xs">入选</span>
+          <span class="pill pill-quiet pill-xs">色标</span>
+        </div>
+        <div class="lib-day"><b>10月17日</b><span>周六</span><span class="lib-day-n">12 张</span></div>
+        <div class="lib-grid">
+          <div class="tile"><canvas data-scene="dusk" data-seed="0"></canvas><span class="raw">RAW</span><span class="stars">★★★★★</span></div>
+          <div class="tile"><canvas data-scene="dunes" data-seed="6"></canvas><span class="raw">RAW</span><span class="stars">★★★★</span></div>
+          <div class="tile"><canvas data-scene="lake" data-seed="7"></canvas><span class="raw">RAW</span><span class="stars">★★★★</span></div>
+          <div class="tile"><canvas data-scene="neon" data-seed="3"></canvas><span class="raw">JPG</span><span class="stars">★★★★★</span></div>
+        </div>
+        <div class="lib-day"><b>10月3日</b><span>周五</span><span class="lib-day-n">2 张</span></div>
+        <div class="lib-grid">
+          <div class="tile"><canvas data-scene="coast" data-seed="10"></canvas><span class="raw">RAW</span></div>
+          <div class="tile"><canvas data-scene="forest" data-seed="4"></canvas><span class="raw">RAW</span></div>
+        </div>
+        <div class="tabbar">
+          <span class="on"><i data-ic="image" data-size="15"></i>图库</span>
+          <span><i data-ic="camera" data-size="15"></i>拍摄</span>
+          <span><i data-ic="link" data-size="15"></i>连接</span>
+          <span><i data-ic="gear" data-size="15"></i>设置</span>
+        </div>
+      </div>
+    </div>
+    <dl class="c-facts">
+      <div><dt>做记号</dt><dd>打星、标入选、贴色标</dd></div>
+      <div><dt>找照片</dt><dd>按评分、旗标、色标筛选</dd></div>
+      <div><dt>比一比</dt><dd>两张照片并排放大对比</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6 调色工具 -->
+<section class="card" data-card="6">
+  <header class="c-head"><span class="c-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#pg-mark"/></svg>PixelGrade</span><span class="c-tagline">适用于 Android 8.0 及以上</span></header>
+  <h2 class="c-lg c-md"><span class="ph">从曝光到 HSL，</span><span class="ph">RAW 直接在手机上调</span></h2>
+  <div class="panel c-panel">
+    <div class="panel-tabs">
+      <span class="pill pill-ink">亮度</span>
+      <span class="pill pill-quiet">白平衡</span>
+      <span class="pill pill-quiet">基础颜色</span>
+      <span class="pill pill-quiet">曲线</span>
+      <span class="pill pill-quiet">HSL</span>
+    </div>
+    <div class="panel-tools">
+      <span class="tool on"><i data-ic="sun" data-size="18"></i>曝光</span>
+      <span class="tool"><i data-ic="detail" data-size="18"></i>对比度</span>
+      <span class="tool"><i data-ic="bloom" data-size="18"></i>高光</span>
+      <span class="tool"><i data-ic="drop" data-size="18"></i>阴影</span>
+      <span class="tool"><i data-ic="sparkle" data-size="18"></i>白色</span>
+    </div>
+    <div class="panel-value">
+      <span>曝光</span>
+      <b>+0.35 EV</b>
+      <span class="panel-ic" data-ic="reset" data-size="16"></span>
+    </div>
+    <div class="slider"><span class="slider-fill"></span><span class="slider-thumb"></span></div>
+  </div>
+  <ul class="c-pills">
+    <li>人像美颜</li>
+    <li>局部蒙版</li>
+    <li>胶片风格</li>
+    <li>批量导出</li>
+  </ul>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pg-mark" viewBox="0 0 512 512">
+    <path fill="currentColor" fill-rule="evenodd" d="M117 317V94A4 4 0 0 1 121 90H270A123 123 0 0 1 393 213A123 123 0 0 1 270 336H217.32L175.58 363.83L150.83 347.33L217.32 303H270A90 90 0 0 0 360 213A90 90 0 0 0 270 123H155V291.67ZM130.5 101H178V112H141.5V148.5H130.5ZM213.99 292L131 347.33L175.58 377.05L217.32 349.22V363.64L175.58 391.47L139.55 367.45A5.5 5.5 0 0 0 133.45 376.6L175.58 404.69L217.32 376.86V392A28 28 0 0 1 189.32 420H121A4 4 0 0 1 117 416V330.22L217.83 263H270A50 50 0 0 0 320 213A50 50 0 0 0 270 163H198V263L166 284.33V134H270A79 79 0 0 1 349 213A79 79 0 0 1 270 292Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" d="M218 250C226.37 235.51 244.28 228.22 260 222.5C275.72 216.78 293.63 209.49 302 195"/>
+    <path fill="currentColor" d="M210 250a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM252 222.5a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM294 195a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/>
+  </symbol>
+</svg>
+
+<script src="../js/icons.js"></script>
+<script src="../js/scenes.js"></script>
+<script src="../js/grade.js"></script>
+<script src="share.js"></script>
+</body>
+</html>

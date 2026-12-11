@@ -1,12 +1,12 @@
 """生成整个网站：读 _src/site.json、_src/albums.json 和 _src/templates/，把页面写到仓库根目录。
 
 生成的东西（都不要手改，改源文件后重跑）：
-  index.html                 首页
+  index.html                 首页，就是 PixelGrade 产品页：由 _src/pixelgrade/ 生成（sync_pixelgrade.py）
+  assets/pixelgrade/         产品页的样式、脚本、图标和分享图（同上）
   photos/index.html          作品：全部拍摄
   photos/<组>/index.html     每组照片（照片文件本身由 photos.py / import_old.py 生成）
   about/index.html  404.html  sitemap.xml  robots.txt
-  pixelgrade/                产品页，从 pixel-grade 仓库的 docs/landing 同步（sync_pixelgrade.py）
-  旧网站地址的跳转页          旧单图页 → 对应的组和序号；/work/、/tags/… → /photos/
+  旧网站地址的跳转页          旧单图页 → 对应的组和序号；/work/、/tags/… → /photos/；/pixelgrade/ → 首页
 
 用法：
   python _src/build.py            生成
@@ -22,6 +22,7 @@ import html.parser
 import json
 import pathlib
 import re
+import shutil
 import string
 import sys
 import urllib.parse
@@ -32,6 +33,7 @@ sys.path.insert(0, str(HERE))
 import sync_pixelgrade  # noqa: E402
 
 E = html.escape
+HOME_IMAGE = "/assets/pixelgrade/og.jpg"  # 没有自己配图的页面，分享时用产品页的封面
 OLD_SECTIONS = ["work", "tags/archive", "tags/flower", "tags/nature", "tags/people", "tags/work"]
 
 ICONS = {
@@ -43,13 +45,6 @@ ICONS = {
     "next": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "close": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 }
-
-# 产品页图标（和 pixel-grade 仓库 docs/landing 里的一致），首页的 PixelGrade 卡片用
-PG_MARK = ('<svg class="h-pg-mark" viewBox="0 0 512 512" aria-hidden="true">'
-           '<path fill="currentColor" fill-rule="evenodd" d="M117 317V94A4 4 0 0 1 121 90H270A123 123 0 0 1 393 213A123 123 0 0 1 270 336H217.32L175.58 363.83L150.83 347.33L217.32 303H270A90 90 0 0 0 360 213A90 90 0 0 0 270 123H155V291.67ZM130.5 101H178V112H141.5V148.5H130.5ZM213.99 292L131 347.33L175.58 377.05L217.32 349.22V363.64L175.58 391.47L139.55 367.45A5.5 5.5 0 0 0 133.45 376.6L175.58 404.69L217.32 376.86V392A28 28 0 0 1 189.32 420H121A4 4 0 0 1 117 416V330.22L217.83 263H270A50 50 0 0 0 320 213A50 50 0 0 0 270 163H198V263L166 284.33V134H270A79 79 0 0 1 349 213A79 79 0 0 1 270 292Z"/>'
-           '<path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" d="M218 250C226.37 235.51 244.28 228.22 260 222.5C275.72 216.78 293.63 209.49 302 195"/>'
-           '<path fill="currentColor" d="M210 250a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM252 222.5a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM294 195a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/></svg>')
-
 
 # ---------------------------------------------------------------- 小工具
 
@@ -116,7 +111,7 @@ def photo_info(album, p):
 # ---------------------------------------------------------------- 顶栏、页脚、版式
 
 def bar(current=""):
-    links = [("photos", "/photos/", "摄影"), ("pixelgrade", "/pixelgrade/", "PixelGrade"), ("about", "/about/", "关于")]
+    links = [("pixelgrade", "/", "PixelGrade"), ("photos", "/photos/", "摄影"), ("about", "/about/", "关于")]
     items = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>' for key, href, label in links)
     return (f'<header class="s-bar"><div class="s-wrap s-bar-row">'
@@ -162,57 +157,6 @@ def page(rel, *, title, body, description=None, current="", image=None, scripts=
 
 
 # ---------------------------------------------------------------- 各页
-
-def build_home():
-    picks = []
-    for slug, n in SITE["featured"]:
-        a = BY_SLUG[slug]
-        p = a["photos"][n - 1]
-        picks.append(
-            f'<a href="/photos/{slug}/#{n}"><img src="{img_url(a, p, "-m")}" srcset="{srcset(a, p)}" '
-            f'sizes="(max-width: 1080px) 50vw, 28vw" width="{p["m"][0]}" height="{p["m"][1]}" '
-            f'alt="{E(alt(a, n))}" loading="lazy" decoding="async"></a>')
-    cols = [picks[0::2], picks[1::2]]
-    pick_html = "".join(f'<div class="h-pick-col">{"".join(c)}</div>' for c in cols)
-    total = sum(len(a["photos"]) for a in ALBUMS)
-    pg = SITE["pixelgrade"]
-    points = "".join(f"<li>{E(t)}</li>" for t in pg["points"])
-    body = f"""
-<section class="wrap h-intro">
-  <h1 class="h-name">{E(SITE["name"])}</h1>
-  <p class="h-lead">{E(SITE["lead"])}</p>
-</section>
-<div class="wrap h-duo">
-  <section class="h-photos" aria-labelledby="hPhotos">
-    <div class="h-head"><h2 id="hPhotos">摄影</h2><span class="muted">{len(ALBUMS)} 组 · {total} 张</span><a class="go" href="/photos/">全部作品</a></div>
-    <div class="h-pick">{pick_html}</div>
-  </section>
-  <aside class="h-pg" aria-labelledby="hPg">
-    {PG_MARK}
-    <p class="h-pg-kicker">PixelGrade · 安卓应用</p>
-    <h2 id="hPg">相机拍，<br>手机调。</h2>
-    <p>{E(pg["summary"])}</p>
-    <ul class="h-pg-points">{points}</ul>
-    <a class="btn btn-ink" href="/pixelgrade/">了解 PixelGrade</a>
-    <p class="fine">{E(pg["status"])}</p>
-  </aside>
-</div>
-<section class="wrap h-recent" aria-labelledby="hRecent">
-  <div class="h-head"><h2 id="hRecent">最近的拍摄</h2></div>
-  <ol class="rows">{"".join(row(a) for a in ALBUMS)}</ol>
-</section>"""
-    page("index.html", title=f'{SITE["name"]}：摄影和 PixelGrade', og_title=SITE["name"], body=body)
-
-
-def row(a):
-    c = a["photos"][a["cover"] - 1]
-    return (f'<li><a class="row" href="/photos/{a["slug"]}/">'
-            f'<img class="row-img" src="{img_url(a, c, "-s")}" width="{c["s"][0]}" height="{c["s"][1]}" alt="" loading="lazy" decoding="async">'
-            f'<span class="row-title">{title_html(a["title"])}</span>'
-            f'<span class="row-date">{date_dot(a["date"])}</span>'
-            f'<span class="row-n">{len(a["photos"])} 张</span>'
-            f'<span class="row-go" aria-hidden="true">→</span></a></li>')
-
 
 def build_photos():
     items = []
@@ -311,7 +255,7 @@ def build_about():
     <p class="ab-motto">{E(ab["motto"])}</p>
     <h2>在做的东西</h2>
     <p>{E(ab["making"])}</p>
-    <a class="go" href="/pixelgrade/">了解 PixelGrade</a>
+    <a class="go" href="/">了解 PixelGrade</a>
     <h2>联系我</h2>
     <ul class="ab-contact">{contact}</ul>
   </div>
@@ -361,6 +305,7 @@ def build_redirects():
                 redirect(old, f'/photos/{a["slug"]}/#{n}', f'/photos/{a["slug"]}/')
     for d in OLD_SECTIONS:
         redirect(d, "/photos/", "/photos/")
+    redirect("pixelgrade", "/", "/")  # 产品页原来的地址
 
 
 def build_sitemap():
@@ -372,15 +317,16 @@ def build_sitemap():
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n")
 
 
-def build_pixelgrade():
-    src = (ROOT / SITE["pixelgrade_src"]).resolve()
-    if not src.is_dir():
-        print(f"没找到产品页源文件 {src}，/pixelgrade/ 保持原样")
-        return
-    sync_pixelgrade.sync(src, ROOT / "pixelgrade", bar("pixelgrade"),
+def build_home():
+    """首页就是 PixelGrade 产品页。"""
+    old = ROOT / "pixelgrade"  # 产品页以前生成在这里，现在只放跳转页
+    if old.exists():
+        shutil.rmtree(old)
+    sync_pixelgrade.sync(ROOT / SITE["pixelgrade_src"], ROOT / "index.html", ROOT / "assets" / "pixelgrade",
+                         "/assets/pixelgrade", bar("pixelgrade"),
                          foot(note=SITE["pixelgrade"]["foot_note"], flush=True),
                          chrome_css=asset("/assets/css/chrome.css"), site_url=SITE["url"])
-    PAGES.append("/pixelgrade/")
+    PAGES.append("/")
 
 
 # ---------------------------------------------------------------- 检查
@@ -431,16 +377,13 @@ def check():
 # ---------------------------------------------------------------- 入口
 
 def main():
-    global SITE, ALBUMS, BY_SLUG, HOME_IMAGE, PAGES, REDIRECTS
+    global SITE, ALBUMS, PAGES, REDIRECTS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="生成后检查链接和跳转")
     args = ap.parse_args()
 
     SITE = json.loads((HERE / "site.json").read_text(encoding="utf-8"))
     ALBUMS = sorted(json.loads((HERE / "albums.json").read_text(encoding="utf-8")), key=lambda a: a["date"], reverse=True)
-    BY_SLUG = {a["slug"]: a for a in ALBUMS}
-    slug, n = SITE["featured"][0]
-    HOME_IMAGE = img_url(BY_SLUG[slug], BY_SLUG[slug]["photos"][n - 1], "-m")
     PAGES, REDIRECTS = [], []
 
     build_home()
@@ -448,7 +391,6 @@ def main():
     for i, a in enumerate(ALBUMS):
         build_album(i, a)
     build_about()
-    build_pixelgrade()
     build_404()
     build_redirects()
     build_sitemap()

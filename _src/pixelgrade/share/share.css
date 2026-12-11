@@ -1,0 +1,72 @@
+/* 朋友圈配图，每张 1080 × 1080，沿用宣传页的 Light Check 样式（../css/landing.css）。
+   在手机上看时图片约缩到 1/3，所以正文不小于 26px，分隔线用 2px。 */
+
+body { margin: 0; }
+body.gallery { display: flex; flex-wrap: wrap; gap: 24px; padding: 32px; background: #E6E6E6; }
+body.gallery .card { zoom: .5; }
+body.single { overflow: hidden; }
+body.single .card:not(.show) { display: none; }
+
+.card {
+  position: relative; flex: none;
+  display: flex; flex-direction: column;
+  width: 1080px; height: 1080px; padding: 84px; overflow: hidden;
+  background: var(--ground); color: var(--ink);
+}
+
+.c-head { display: flex; justify-content: space-between; align-items: center; height: 52px; flex: none; }
+.c-brand { display: inline-flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; letter-spacing: -.02em; }
+.c-brand svg { width: 52px; height: 52px; }
+.c-tagline { font-size: 26px; font-weight: 500; color: var(--muted); }
+
+.c-xl { margin-top: 48px; font-size: 184px; font-weight: 700; line-height: .98; letter-spacing: -.035em; }
+.c-lg { margin-top: 52px; font-size: 100px; font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
+.c-lg.c-md { font-size: 88px; }
+.c-p { margin-top: 24px; font-size: 32px; line-height: 1.5; color: var(--muted); }
+
+.c-fill { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.c-tag {
+  position: absolute; top: 22px; z-index: 2;
+  padding: 8px 20px; border-radius: 999px;
+  background: var(--ground); color: var(--ink);
+  font-size: 26px; font-weight: 600; line-height: 1.3;
+}
+.c-tag-l { left: 22px; }
+.c-tag-r { right: 22px; }
+
+/* 1 封面：原片和调色后的对比 */
+.c-compare { position: relative; flex: none; height: 340px; margin-top: auto; border-radius: 36px; overflow: hidden; background: var(--quiet); }
+.c-after { clip-path: inset(0 0 0 50%); }
+.c-compare::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: var(--ground); z-index: 1; }
+.c-knob { position: absolute; left: 50%; top: 50%; z-index: 2; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--ground); display: grid; place-items: center; }
+.c-knob svg { width: 34px; height: 34px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c-foot { margin-top: 32px; font-size: 32px; line-height: 1.4; color: var(--ink-2); }
+
+/* 2 同一张照片的六种调色 */
+.c-looks { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 16px; height: 476px; margin-top: auto; flex: none; }
+.c-looks figure { position: relative; margin: 0; border-radius: 24px; overflow: hidden; background: var(--quiet); }
+.c-looks .c-tag { top: 16px; left: 16px; padding: 6px 16px; font-size: 24px; }
+
+/* 3 连接方式 */
+.c-ways { margin-top: auto; }
+.c-ways li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 36px; align-items: center; padding: 30px 0; border-top: 2px solid var(--line); }
+.c-ways li:last-child { border-bottom: 2px solid var(--line); }
+.c-ic { width: 96px; height: 96px; border-radius: 50%; background: var(--quiet); display: grid; place-items: center; }
+.c-ways h3 { font-size: 44px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.c-ways p { margin-top: 6px; font-size: 30px; line-height: 1.45; color: var(--muted); }
+
+/* 4、5 文字 + 手机（手机从底边出血） */
+.c-split { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; margin-top: 52px; flex: 1; min-height: 0; }
+.c-split-rev { grid-template-columns: 420px minmax(0, 1fr); }
+.c-facts { align-self: start; }
+.c-facts > div { padding: 26px 0; border-top: 2px solid var(--line); }
+.c-facts > div:last-child { border-bottom: 2px solid var(--line); }
+.c-facts dt { font-size: 36px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.c-facts dd { margin-top: 6px; font-size: 28px; line-height: 1.45; color: var(--muted); text-wrap: balance; }
+.phone.c-phone { justify-self: start; align-self: start; width: 420px; padding: 11px; border-width: 2px; border-radius: 56px; }
+.c-phone .screen { border-radius: 45px; }
+
+/* 6 调色面板 */
+.c-panel { margin-top: auto; zoom: 1.24; box-shadow: none; }
+.c-pills { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.c-pills li { display: flex; align-items: center; height: 64px; padding: 0 28px; border-radius: 999px; background: var(--quiet); font-size: 28px; font-weight: 600; }
