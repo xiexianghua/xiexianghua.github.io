@@ -52,7 +52,8 @@
   }
   img.addEventListener('load', () => img.classList.remove('loading'));
 
-  function open(i, push) {
+  // byKeyboard：用键盘打开时才给关闭按钮显示焦点框
+  function open(i, push, byKeyboard = false) {
     if (viewer.hidden) {
       viewer.hidden = false;
       root.classList.add('v-open');
@@ -65,7 +66,7 @@
     } else if (location.hash !== h) {
       history.replaceState(history.state, '', h);
     }
-    btnClose.focus({ preventScroll: true });
+    btnClose.focus({ preventScroll: true, focusVisible: byKeyboard });
   }
 
   function hide() {
@@ -102,7 +103,7 @@
       const a = e.target.closest('a[data-i]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
-      open(+a.dataset.i - 1, true);
+      open(+a.dataset.i - 1, true, e.detail === 0);  // detail 为 0：回车触发的点击
     });
   }
   btnPrev.addEventListener('click', () => go(-1));
